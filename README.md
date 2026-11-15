@@ -4,4 +4,11 @@
 Welcome to JavaScript Programming! 
 For specific task instructions and requirements for this assessment, please refer to the course page.
  
+Student ID:
+    012047930
 
+Angular Version:
+    Angular CLI       : 22.2.6
+    Node.js           : 22.23.4
+    Package Manager   : npm 10.9.9
+    Operating System  : linux x64

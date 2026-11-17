@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { Svg } from '../svg/svg';
 import { CommonModule } from '@angular/common';
 import { CountryService } from '../country.service';
@@ -18,7 +18,7 @@ export class Map {
   countryLongitude: string = '';
   countryLatitude: string = '';
 
-  constructor(private countryService: CountryService){}
+  constructor(private countryService: CountryService, private cdr: ChangeDetectorRef){}
 
   onCountrySelect(countryId: string) {
     this.countryService.getCountryData(countryId).subscribe({
@@ -31,6 +31,7 @@ export class Map {
           this.countryIncome = country.incomeLevel.value;
           this.countryLongitude = country.longitude;
           this.countryLatitude = country.latitude;
+          this.cdr.detectChanges();
         }
       },
       error: (error) => {

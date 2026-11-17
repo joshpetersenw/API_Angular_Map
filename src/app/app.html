@@ -1,1 +1,27 @@
-<app-svg></app-svg>
+<div class="banner">
+  <h2>&#x1F30D; Map</h2>
+</div>
+
+<div class="interactiveWorldMap">
+  <div class="worldMap">
+    <app-svg (countrySelected)="onCountrySelect($event)"></app-svg>
+  </div>
+
+  <div class="info">
+    <div class="infoBox">
+      @if (countryName) {
+        <h3>{{ countryName }}</h3>
+        <ul class="countryInfo">
+          <li><strong>Capital:</strong> {{ countryCapital }}</li>
+          <li><strong>Region:</strong> {{ countryRegion }}</li>
+          <li><strong>Income Level:</strong> {{ countryIncome }}</li>
+          <li><strong>Longitude:</strong> {{ countryLongitude }}</li>
+          <li><strong>Latitude:</strong> {{ countryLatitude }}</li>
+        </ul>
+      } @else {
+        <h3>Select a Country</h3>
+        <p class="countryInfo">Country's Information will display here</p>
+      }
+    </div>
+  </div>
+</div>

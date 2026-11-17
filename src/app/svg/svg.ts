@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -7,40 +7,40 @@ import { Component } from '@angular/core';
   templateUrl: './svg.html',
 })
 export class Svg {
-  onMouseEnter (){
-    console.log("onMouseEnter Working")
+  @Output() countrySelected = new EventEmitter<string>();
+
+  private selectedElement: SVGPathElement | null = null;
+
+  onMouseEnter(event: MouseEvent) {
+    const target = event.currentTarget as SVGPathElement;
+    target.style.stroke = '#D9B08C';
+    target.style.strokeWidth = '1.5px';
   }
-  onMouseLeave (){
-    console.log("onMouseLeave Working")
+  onMouseLeave(event: MouseEvent) {
+    const target = event.currentTarget as SVGPathElement;
+
+    if (target !== this.selectedElement) {
+      target.style.stroke = '';
+      target.style.strokeWidth = '';
+    }
   }
-  onMouseClick (event: PointerEvent){
-    //(event.currentTarget as HTMLElement).getAttribute("name")
-    const fetchPromise = fetch(
-      `https://api.worldbank.org/v2/country/${(event.currentTarget as HTMLElement).id}?format=json`
-    );
-    fetchPromise
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`HTTP error: ${response.status}`);
-      }
 
-    return response.json()
+  onMouseClick(event: PointerEvent) {
+    const target = event.currentTarget as SVGPathElement;
 
-    })
-    .then((data) => {
-      let countryName = data[1][0].name;
-      let countryCapital = data[1][0].capitalCity;
-      let countryRegion = data[1][0].region.value;
-      let countryIncome = data[1][0].incomeLevel.value;
-      let countryLongitude = data[1][0].longitude
-      let countryLatitude = data[1][0].latitude
-      console.log(countryCapital, countryIncome, countryName, countryLatitude, countryLongitude, countryRegion)
-    })
+    if (this.selectedElement && this.selectedElement !== target) {
+      this.selectedElement.style.fill = '';
+      this.selectedElement.style.stroke = '';
+      this.selectedElement.style.strokeWidth = '';
+    }
 
-    .catch((error) => {
-      console.error(`Could not get products: ${error}`);
-    });
+    target.style.fill = '#8E3B24';
+    target.style.stroke = '#D9B08C';
+    target.style.strokeWidth = '1.5px';
 
-    
+    this.selectedElement = target;
+    if (target.id) {
+      this.countrySelected.emit(target.id);
+    }
   }
 }

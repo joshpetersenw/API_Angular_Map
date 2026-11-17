@@ -32,11 +32,24 @@ export class Map {
           this.countryLongitude = country.longitude;
           this.countryLatitude = country.latitude;
           this.cdr.detectChanges();
+        } else {
+          this.resetCountryData();
         }
       },
       error: (error) => {
         console.error(`Could not get country data: ${error}`);
+        this.resetCountryData();
+        this.cdr.detectChanges();
       }
     });
+  }
+
+  resetCountryData() {
+    this.countryName = 'Data not available for this region';
+    this.countryCapital = '';
+    this.countryRegion = '';
+    this.countryIncome = '';
+    this.countryLongitude = '';
+    this.countryLatitude = '';
   }
 }

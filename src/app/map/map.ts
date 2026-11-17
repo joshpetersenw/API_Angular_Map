@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Svg } from '../svg/svg';
 import { CommonModule } from '@angular/common';
+import { CountryService } from '../country.service';
 
 @Component({
   imports: [Svg, CommonModule],
@@ -17,19 +18,11 @@ export class Map {
   countryLongitude: string = '';
   countryLatitude: string = '';
 
-  onCountrySelect(countryId: string) {
-    const fetchPromise = fetch(
-      `https://api.worldbank.org/v2/country/${countryId}?format=json`
-    );
+  constructor(private countryService: CountryService){}
 
-    fetchPromise
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP error: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((data) => {
+  onCountrySelect(countryId: string) {
+    this.countryService.getCountryData(countryId).subscribe({
+      next: (data: any) => {
         if (data && data[1] && data[1][0]) {
           const country = data[1][0];
           this.countryName = country.name;
@@ -39,9 +32,10 @@ export class Map {
           this.countryLongitude = country.longitude;
           this.countryLatitude = country.latitude;
         }
-      })
-      .catch((error) => {
+      },
+      error: (error) => {
         console.error(`Could not get country data: ${error}`);
-      });
+      }
+    });
   }
 }
